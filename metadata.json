@@ -1,0 +1,6 @@
+{
+  "name": "MonPembiayaan",
+  "description": "Aplikasi formulir input, arsip, import, export, dan cetak PDF Form Monitoring Pembiayaan sesuai template asli.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

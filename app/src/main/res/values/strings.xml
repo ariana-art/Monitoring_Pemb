@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">MonPembiayaan</string>
+    <string name="app_full_title">Form Monitoring Pembiayaan</string>
+    <string name="nav_form">Formulir</string>
+    <string name="nav_preview">PDF &amp; Cetak</string>
+    <string name="nav_archive">Arsip</string>
+
+    <string name="action_save_draft">Simpan</string>
+    <string name="action_save_changes">Simpan Perubahan</string>
+    <string name="action_preview_pdf">Pratinjau PDF</string>
+    <string name="action_print">Cetak</string>
+    <string name="action_export_pdf">Simpan PDF</string>
+    <string name="action_share_pdf">Bagikan</string>
+    <string name="action_export_json">Export Backup</string>
+    <string name="action_import_file">Import PDF / JSON</string>
+    <string name="action_new_form">Formulir Baru</string>
+    <string name="action_blank_template">Template Kosong</string>
+    <string name="action_reset_form">Kosongkan Form</string>
+    <string name="action_duplicate">Duplikat</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_confirm">Ya</string>
+    <string name="action_clear">Hapus</string>
+    <string name="action_save_signature">Simpan Tanda Tangan</string>
+    <string name="action_attach_photo">Lampirkan Foto</string>
+    <string name="action_remove_photo">Hapus Foto</string>
+    <string name="action_pick_date">Pilih Tanggal</string>
+    <string name="action_pick_time">Pilih Waktu</string>
+    <string name="action_today">Hari Ini</string>
+
+    <string name="section_a_title">A. DATA ANGGOTA</string>
+    <string name="section_b_title">B. DATA KUNJUNGAN</string>
+    <string name="section_c_title">C. HASIL MONITORING</string>
+    <string name="section_d_title">D. DOKUMENTASI (Checklist)</string>
+    <string name="section_e_title">E. TINDAK LANJUT</string>
+    <string name="section_sig_title">TANDA TANGAN PENGESAHAN</string>
+
+    <string name="field_nama_anggota">Nama Anggota</string>
+    <string name="field_no_anggota">No. Anggota</string>
+    <string name="field_no_pembiayaan">No. Pembiayaan</string>
+    <string name="field_jenis_pembiayaan">Jenis Pembiayaan</string>
+    <string name="field_plafon_pembiayaan">Plafon Pembiayaan</string>
+    <string name="field_tanggal_akad">Tanggal Akad</string>
+    <string name="field_tenor">Tenor</string>
+    <string name="field_tenor_suffix">Bulan</string>
+    <string name="field_tanggal_pencairan">Tanggal Pencairan</string>
+
+    <string name="field_tanggal_kunjungan">Tanggal Kunjungan</string>
+    <string name="field_waktu_kunjungan">Waktu Kunjungan</string>
+    <string name="field_petugas_lapangan">Petugas Lapangan</string>
+    <string name="field_metode_kunjungan">Metode Kunjungan</string>
+    <string name="field_alamat_kunjungan">Alamat Kunjungan</string>
+    <string name="field_nama_ditemui">Nama yang Ditemui</string>
+    <string name="field_hubungan_anggota">Hubungan dengan Anggota</string>
+
+    <string name="c1_title">1. Kesesuaian penggunaan pembiayaan dengan tujuan</string>
+    <string name="c2_title">2. Kondisi Usaha / Pekerjaan Anggota</string>
+    <string name="c3_title">3. Kemampuan Anggota dalam membayar angsuran</string>
+    <string name="c4_title">4. Temuan / Catatan Lain</string>
+    <string name="field_uraian">Uraian</string>
+
+    <string name="d_doc_rumah">Foto Rumah / Tempat Usaha</string>
+    <string name="d_doc_usaha">Foto Usaha / Kegiatan</string>
+    <string name="d_doc_aset">Foto Barang / Aset (Jika Ada)</string>
+    <string name="d_doc_lainnya">Dokumen Pendukung Lainnya</string>
+    <string name="field_catatan">Catatan</string>
+
+    <string name="e_rekomendasi_title">Rekomendasi Tindak Lanjut</string>
+    <string name="e_uraian_title">Uraian Tindak Lanjut</string>
+    <string name="e_target">Target Tindak Lanjut</string>
+    <string name="e_tanggal">Tanggal Tindak Lanjut</string>
+
+    <string name="sig_petugas">Petugas Lapangan</string>
+    <string name="sig_cabang">Manajer Cabang</string>
+    <string name="sig_regional">Manajer Regional</string>
+    <string name="sig_regional_sub">(Jika Diperlukan)</string>
+    <string name="sig_tanggal">Tanggal</string>
+    <string name="sig_nama_label">Nama Terang (Opsional)</string>
+
+    <string name="archive_empty_title">Belum Ada Formulir Tersimpan</string>
+    <string name="archive_empty_desc">Simpan formulir monitoring yang sedang Anda isi atau import file PDF/JSON backup untuk mengelola arsip di sini.</string>
+    <string name="search_hint">Cari nama, no. anggota, no. pembiayaan…</string>
+    <string name="include_photo_page">Sertakan Lampiran Foto (Halaman 2)</string>
+    <string name="include_photo_page_desc">Halaman 1 tetap 100% sesuai format PDF asli.</string>
+    <string name="pdf_preview_hint">Cubit atau seret untuk memperbesar pratinjau</string>
+    <string name="msg_form_saved">Formulir berhasil disimpan ke arsip</string>
+    <string name="msg_pdf_exported">PDF berhasil disimpan</string>
+    <string name="msg_json_exported">Backup JSON berhasil disimpan</string>
+    <string name="msg_import_success">Data formulir berhasil diimport</string>
+    <string name="msg_import_no_data">File PDF ini belum memiliki data formulir tersemat. Hanya file JSON backup atau PDF yang diekspor dari MonPembiayaan yang dapat mengisi form otomatis.</string>
+    <string name="msg_import_error">Gagal membaca file. Pastikan file PDF atau JSON valid.</string>
+    <string name="msg_print_error">Tidak dapat membuka layanan cetak pada perangkat ini.</string>
+    <string name="msg_share_error">Gagal membagikan file PDF.</string>
+    <string name="msg_deleted">Formulir dihapus dari arsip</string>
+    <string name="msg_duplicated">Formulir berhasil diduplikat</string>
+    <string name="msg_reset">Formulir dikosongkan</string>
+    <string name="dialog_reset_title">Kosongkan Formulir?</string>
+    <string name="dialog_reset_desc">Semua isian yang belum disimpan di halaman ini akan direset ke formulir baru yang kosong.</string>
+    <string name="dialog_delete_title">Hapus Formulir Ini?</string>
+    <string name="dialog_delete_desc">Data formulir akan dihapus permanen dari arsip perangkat ini.</string>
+    <string name="cd_app_logo">Logo MonPembiayaan</string>
+    <string name="cd_signature_preview">Pratinjau tanda tangan</string>
+    <string name="cd_doc_photo">Foto dokumentasi</string>
+    <string name="cd_pdf_page">Halaman pratinjau PDF</string>
+    <string name="cd_clear_search">Hapus pencarian</string>
+</resources>
