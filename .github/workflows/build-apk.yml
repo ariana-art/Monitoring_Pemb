@@ -118,14 +118,22 @@ jobs:
           ls -lh dist-apk/MonPembiayaan-v1.0-debug.apk
 
       - name: Build Release APK & AAB (only if secrets exist)
+        id: release_build
         shell: bash
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          PLAY_STORE_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
         run: |
+          if [ -n "$PLAY_STORE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "has_play_secret=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_play_secret=false" >> "$GITHUB_OUTPUT"
+          fi
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
             echo "Skipping release APK/AAB (secrets not configured)"
+            echo "has_aab=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/my-upload-key.jks"
@@ -142,6 +150,9 @@ jobs:
           if [ -n "$SRC_AAB" ]; then
             cp "$SRC_AAB" dist-aab/MonPembiayaan-v1.0-release.aab
             ls -lh dist-aab/MonPembiayaan-v1.0-release.aab
+            echo "has_aab=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_aab=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Upload APK Artifact
@@ -153,7 +164,7 @@ jobs:
           retention-days: 30
 
       - name: Upload AAB Artifact (Google Play)
-        if: hashFiles('dist-aab/*.aab') != ''
+        if: steps.release_build.outputs.has_aab == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: MonPembiayaan-AAB
@@ -162,7 +173,7 @@ jobs:
           retention-days: 30
 
       - name: Upload to Google Play Testing (if Service Account configured)
-        if: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON != '' && hashFiles('dist-aab/*.aab') != '' }}
+        if: steps.release_build.outputs.has_aab == 'true' && steps.release_build.outputs.has_play_secret == 'true'
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
