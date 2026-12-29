@@ -8,6 +8,16 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      play_track:
+        description: "Google Play track (internal, alpha, beta)"
+        required: false
+        default: "internal"
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
 
 permissions:
   contents: read
@@ -18,7 +28,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build Android APK
+    name: Build Android APK & AAB
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -107,7 +117,7 @@ jobs:
           cp "$SRC_APK" dist-apk/MonPembiayaan-v1.0-debug.apk
           ls -lh dist-apk/MonPembiayaan-v1.0-debug.apk
 
-      - name: Build Release APK (only if secrets exist)
+      - name: Build Release APK & AAB (only if secrets exist)
         shell: bash
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -115,17 +125,23 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "Skipping release APK (secrets not configured)"
+            echo "Skipping release APK/AAB (secrets not configured)"
             exit 0
           fi
           printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/my-upload-key.jks"
           export KEYSTORE_PATH="$RUNNER_TEMP/my-upload-key.jks"
-          ./gradlew :app:assembleRelease --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8"
+          ./gradlew :app:assembleRelease :app:bundleRelease --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8"
           rm -f "$RUNNER_TEMP/my-upload-key.jks"
           SRC_REL=$(find app/build/outputs/apk/release -maxdepth 2 -name "*.apk" | head -n 1)
           if [ -n "$SRC_REL" ]; then
             cp "$SRC_REL" dist-apk/MonPembiayaan-v1.0-release.apk
             ls -lh dist-apk/MonPembiayaan-v1.0-release.apk
+          fi
+          mkdir -p dist-aab
+          SRC_AAB=$(find app/build/outputs/bundle/release -maxdepth 2 -name "*.aab" | head -n 1)
+          if [ -n "$SRC_AAB" ]; then
+            cp "$SRC_AAB" dist-aab/MonPembiayaan-v1.0-release.aab
+            ls -lh dist-aab/MonPembiayaan-v1.0-release.aab
           fi
 
       - name: Upload APK Artifact
@@ -135,6 +151,25 @@ jobs:
           path: dist-apk/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Upload AAB Artifact (Google Play)
+        if: hashFiles('dist-aab/*.aab') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: MonPembiayaan-AAB
+          path: dist-aab/*.aab
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload to Google Play Testing (if Service Account configured)
+        if: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON != '' && hashFiles('dist-aab/*.aab') != '' }}
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+          packageName: com.formmonitoringarif.kramat
+          releaseFiles: dist-aab/*.aab
+          track: ${{ inputs.play_track || 'internal' }}
+          status: draft
 
   release:
     name: Publish GitHub Release
@@ -150,11 +185,18 @@ jobs:
           name: MonPembiayaan-APK
           path: dist-apk
 
+      - name: Download AAB Artifact
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: MonPembiayaan-AAB
+          path: dist-apk
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: MonPembiayaan ${{ github.ref_name }}
-          files: dist-apk/*.apk
+          files: dist-apk/*
           draft: false
           prerelease: false
